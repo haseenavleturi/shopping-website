@@ -89,6 +89,7 @@ nav a:hover {
     justify-content: center;
     text-align: center;
     color: white;
+    will-change: transform;
 }
 
 .hero-content h1 {
@@ -137,6 +138,8 @@ nav a:hover {
     border-radius: 10px;
     cursor: pointer;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    will-change: transform;
 }
 
 .category:hover {
@@ -172,6 +175,12 @@ nav a:hover {
     padding: 15px;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    will-change: transform;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
 }
 
 .product-card img {

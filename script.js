@@ -2,18 +2,16 @@ let cartCount = 0;
 
 function addToCart(productName) {
     cartCount++;
-
     document.getElementById("cartCount").innerText = cartCount;
-
-    alert(productName + " added to your cart!");
+    showNotification(`${productName} added to your cart!`);
 }
 
 function showCart() {
-    alert("You have " + cartCount + " item(s) in your cart.");
+    showNotification(`You have ${cartCount} item(s) in your cart.`);
 }
 
 function login() {
-    alert("Login page will be added next!");
+    showNotification("Login page will be added next!");
 }
 
 function shopNow() {
@@ -23,13 +21,22 @@ function shopNow() {
 }
 
 function searchProduct() {
-    let searchText = document
-        .getElementById("searchInput")
-        .value;
-
+    const searchText = document.getElementById("searchInput").value.trim();
+    
     if (searchText === "") {
-        alert("Please enter a product name!");
+        showNotification("Please enter a product name!");
     } else {
-        alert("Searching for: " + searchText);
+        showNotification(`Searching for: ${searchText}`);
     }
+}
+
+function showNotification(message) {
+    const notification = document.createElement("div");
+    notification.className = "notification";
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
 }
